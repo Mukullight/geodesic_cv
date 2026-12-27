@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mukul Namagiri — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,400&family=Karla:ital,wght@0,400..700;1,400&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    /* same tokens as docs/assets/site.css */
+    --bg: #FAFAFA; --card: #F4EFE8; --warm: #EBE3D9;
+    --fg: #1A1A1A; --text: #3d3433; --muted: #6E4C4B;
+    --acc: #154D39; --acc-tint: #E4ECE7;
+    --rule: #E5DCD0; --rule-strong: #CBBCAC;
+    --display: "Cormorant", Georgia, serif;
+    --px: 13mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d2c8; }
+  body { font-family: "Karla", Helvetica, Arial, sans-serif; color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* min-height, not height: a page that runs over spills onto a third, and build.py stops */
+  .page { width: 210mm; min-height: 296.9mm; margin: 0 auto 10mm; background: var(--bg); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  @media print { html, body { background: none; } .page { margin: 0; break-after: page; } }
+  .page.first::before { content: ""; position: absolute; top: -21mm; right: -14mm; width: 76mm; height: 76mm; background: url("dome.svg") center / contain no-repeat; }
+  .page::after { content: ""; position: absolute; bottom: -110mm; left: -80mm; width: 170mm; height: 170mm; background: radial-gradient(circle, rgba(var(--glow),.16), rgba(var(--glow),0) 70%); pointer-events: none; }
+  .page > * { position: relative; z-index: 1; }
+
+  .strip { display: flex; align-items: center; gap: 3mm; padding: 5mm var(--px) 0; font-size: 7pt; color: var(--muted); }
+  .brand { display: inline-grid; place-items: center; width: 7.5mm; height: 7.5mm; background: var(--acc); color: #fff; font-family: var(--display); font-weight: 600; font-size: 8.5pt; border-radius: 50%; position: relative; }
+  .strip .x { font-size: 6pt; }
+  .strip .lbl.for { color: var(--acc); }
+  .strip .lbl { font-weight: 500; color: var(--fg); font-size: 7.6pt; }
+  .strip .pg { margin-left: auto; font-family: "Karla", sans-serif; color: var(--fg); }
+  .strip .pg span { color: var(--acc); }
+
+  .tri { display: inline-block; flex-shrink: 0; width: 2.1mm; height: 1.9mm; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--acc);  }
+  .eyebrow { display: flex; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 500; color: var(--acc); }
+  .label { font-family: "Karla", sans-serif; font-size: 5.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+
+  .hero { padding: 3mm var(--px) 0; }
+  .hero h1 { font-family: var(--display); font-size: 50pt; line-height: .95; font-weight: 300; margin: 2mm 0 0; }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--acc); }
+  .hero .sum { max-width: 122mm; margin-top: 2.8mm; font-size: 8.8pt; line-height: 1.45; color: var(--text); }
+  .contact { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr 1fr; margin-top: 3.6mm; border-top: 1px solid var(--rule-strong); }
+  .contact > * { padding: 2.6mm 3mm 0 0; display: flex; flex-direction: column; gap: 1mm; }
+  .contact > * + * { padding-left: 3mm; border-left: 1px solid var(--rule); }
+  .contact b { font-size: 8.4pt; font-weight: 600; }
+  .contact a b { border-bottom: 1px solid var(--acc); padding-bottom: .3mm; width: fit-content; }
+
+  .sec { padding: 0 var(--px); margin-top: 3.8mm; }
+  .sec-h { display: grid; grid-template-columns: 40mm 1fr; align-items: end; gap: 6mm; padding-bottom: 1.6mm; border-bottom: 1px solid var(--rule-strong); margin-bottom: 1.6mm; }
+  .sec-h .no { font-family: "Karla", sans-serif; font-size: 8pt; color: var(--acc); display: flex; align-items: center; gap: 2mm; }
+  .sec-h h2 { font-family: var(--display); font-size: 19pt; line-height: .9; font-weight: 500; }
+
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .deg { background: var(--card); border: 1px solid var(--rule); border-radius: .6mm; padding: 2.4mm 3.6mm; display: flex; flex-direction: column; gap: .8mm; position: relative; overflow: hidden; }
+  .deg > * { position: relative; }
+  .deg .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .deg .when { font-weight: 600; font-size: 7.2pt; color: var(--acc); }
+  .deg .top.dhead { display: grid; grid-template-columns: 9mm 1fr; gap: 2.6mm; align-items: center; justify-content: start; }
+  .deg h3 { font-family: var(--display); font-size: 14pt; font-weight: 600; line-height: 1.05; }
+  .deg .loc { font-size: 7pt; color: var(--muted); }
+  .deg .what { font-size: 7.8pt; font-weight: 600; line-height: 1.35; }
+  .deg .courses { font-size: 7pt; line-height: 1.4; padding-top: 1.3mm; border-top: 1px solid var(--rule); margin-top: auto; color: var(--text); }
+  .deg .k { color: var(--muted); }
+
+  .role { display: grid; grid-template-columns: 40mm 1fr; gap: 6mm; padding: 1.9mm 0 1.9mm; border-bottom: 1px solid var(--rule); }
+  .role:last-child { border-bottom: 0; }
+  .meta { display: flex; flex-direction: column; gap: 1.2mm; }
+  .meta .when { font-weight: 600; font-size: 7.6pt; color: var(--acc); font-weight: 500; }
+  .meta .org { font-size: 9pt; font-weight: 600; line-height: 1.2; }
+  .meta .loc { font-size: 7pt; color: var(--muted); }
+  .mhead { display: grid; grid-template-columns: 10mm 1fr; gap: 2.4mm; align-items: center; }
+  .mt { display: flex; flex-direction: column; gap: .8mm; }
+  .logo { width: 10mm; height: 10mm; background: #fff; border-radius: .6mm; display: grid; place-items: center; padding: 1.2mm; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo.sm { width: 7mm; height: 7mm; padding: .8mm; }
+  .vorg { display: inline-flex; align-items: center; gap: 2mm; }
+  .body h3 { font-family: var(--display); font-size: 14pt; font-weight: 600; line-height: 1; margin-bottom: 2mm; }
+  .now { display: inline-flex; align-items: center; gap: 1.2mm; font-family: "Karla", sans-serif; font-size: 5.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; color: var(--acc); background: var(--acc-tint); padding: .8mm 1.8mm; border-radius: 999px; width: fit-content; margin-top: .6mm; }
+  .now::before { content: ""; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--acc); }
+  .bul { display: flex; flex-direction: column; }
+  .bul li { position: relative; padding: .95mm 0 .95mm 4mm; font-size: 7.35pt; line-height: 1.42; color: var(--text); border-top: 1px solid var(--rule); }
+  .bul li:first-child { border-top: 0; padding-top: 0; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--acc); }
+  .bul li:first-child::before { top: 1.15mm; }
+  .bul b { font-weight: 650; color: var(--fg); }
+  .bul.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+  .bul.two li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .bul.two li:nth-child(2)::before { top: 1.15mm; }
+
+  .proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .pc { background: var(--card); border: 1px solid var(--rule); border-radius: .6mm; padding: 2.6mm 3.2mm; display: flex; flex-direction: column; gap: 1.1mm; position: relative; }
+  .pc .n { font-family: "Karla", sans-serif; font-size: 7.2pt; color: var(--acc); }
+  .pc h3 { font-family: var(--display); font-size: 12.5pt; font-weight: 600; line-height: 1.05; }
+  .pc .tag { font-family: "Karla", sans-serif; font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--muted); line-height: 1.35; }
+  .pc p { font-size: 7pt; line-height: 1.42; color: var(--text); }
+  .pc .tech { margin-top: auto; padding-top: 1.6mm; border-top: 1px solid var(--rule); font-size: 6.6pt; line-height: 1.4; color: var(--muted); }
+  .pc .tech b { color: var(--acc); }
+
+  .skills.sklist { display: flex; flex-direction: column; }
+  .sklist .skr { display: grid; grid-template-columns: 36mm 1fr; gap: 3mm; padding: .55mm 0; border-bottom: 1px solid var(--rule); }
+  .sklist .skr:last-child { border-bottom: 0; }
+  .sklist .skr h4 { font-size: 7.2pt; font-weight: 650; display: flex; gap: 2mm; align-items: baseline; color: var(--fg); }
+  .sklist .skr h4 span { font-family: "Karla", sans-serif; font-size: 6.4pt; color: var(--acc); font-weight: 500; }
+  .sklist .skr p { font-size: 6.8pt; line-height: 1.4; color: var(--text); }
+
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5mm; }
+  .mini h4 { font-family: var(--display); font-size: 11.5pt; font-weight: 600; display: flex; align-items: center; gap: 1.8mm; padding-bottom: 1.6mm; border-bottom: 1px solid var(--rule-strong); margin-bottom: .6mm; }
+  .mini ul + h4 { margin-top: 2.4mm; }
+  .mini li { display: grid; grid-template-columns: 5mm 1fr; padding: 1mm 0; border-bottom: 1px solid var(--rule); font-size: 7pt; line-height: 1.4; color: var(--text); }
+  .mini li:last-child { border-bottom: 0; }
+  .mini li .n { font-family: "Karla", sans-serif; font-size: 6.6pt; color: var(--acc); padding-top: .2mm; }
+  .mini b { font-weight: 650; color: var(--fg); }
+  .mini i { font-style: italic; }
+  .v { padding: 1.2mm 0 1.4mm; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: .8mm; }
+  .v:last-child { border-bottom: 0; }
+  .v .top { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+  .v .org { font-size: 8.4pt; font-weight: 600; }
+  .v .when { font-weight: 600; font-size: 6.8pt; color: var(--acc); white-space: nowrap; }
+  .v .role-t { font-size: 6.8pt; color: var(--muted); }
+  .v p { font-size: 7pt; line-height: 1.42; color: var(--text); }
+  .v p b { color: var(--fg); font-weight: 650; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 2mm var(--px) 3mm; font-size: 6.6pt; color: var(--muted); border-top: 1px solid var(--rule); margin-top: auto; }
+  .foot .word { font-family: var(--display); font-weight: 600; font-size: 11pt; color: var(--fg); }
+  .foot .word span { color: var(--acc); }
+  /* operations summary */
+  .ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6mm; }
+  .ops > div { padding: 1.3mm 0 1.5mm; border-bottom: 1px solid var(--rule); }
+  .ops > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .ops h3 { font-family: var(--display); font-size: 12pt; font-weight: 600; line-height: 1.05; margin-bottom: .8mm; }
+  .ops p { font-size: 7.6pt; line-height: 1.42; color: var(--text); }
+  .page:not(.first) .sec { margin-top: 5.4mm; }
+  .page:not(.first) .sec-h { margin-bottom: 2.6mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page first">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">✕</span><span class="lbl">Curriculum Vitae</span>
+    <span class="pg"><span>01</span> / 02</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow"><span class="tri"></span>Prepared for Geodesic Research · Member of Staff, Operations</p>
+    <h1>Mukul <em>Namagiri</em></h1>
+    <p class="sum">AI engineer who runs the work around the code: scope, budgets, vendors, documentation and automation. Two years building tools, giving talks and writing grants for an AI safety non-profit. Looking for a full-time operations role in AI safety.</p>
+    <div class="contact">
+      <a href="mailto:mukul.namagiri.pm@gmail.com"><span class="label">Email:</span><b>mukul.namagiri.pm@gmail.com</b></a>
+      <div><span class="label">Mobile:</span><b>+91-9550121741</b></div>
+      <a href="https://github.com/mukullight"><span class="label">Github:</span><b>github.com/mukullight</b></a>
+      <a href="https://mukullight.github.io/geodesic_cv/"><span class="label">Portfolio:</span><b>mukullight.github.io/geodesic_cv</b></a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>01</span><h2>Operations</h2></div>
+    <div class="ops">
+      <div><h3>Projects end to end</h3><p>Scope, budgets, approvals, schedules and stand-ups, and replanning when things change.</p></div>
+      <div><h3>Vendors and budgets</h3><p>Put together requirements and budgets for internal tools with vendors and suppliers.</p></div>
+      <div><h3>Process automation</h3><p>Automated reports for 100+ investment firms; halved data-cleaning time; built CRM and sales tracking tools.</p></div>
+      <div><h3>Security and access</h3><p>Look after access controls. Trained developers in security principles for Azure. ISO/IEC 42001, NIST AI RMF.</p></div>
+      <div><h3>Events and people</h3><p>Technical events and classes since 2020. Coordinated scheduling, website and volunteers for a maths society.</p></div>
+      <div><h3>Writing and funding</h3><p>Research proposals, grants and bids for an AI safety non-profit; documentation sites; conference talks.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>02</span><h2>Experience</h2></div>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/sobha-realty.svg" alt="Sobha Realty logo"></span><div class="mt"><span class="when">Sep 2026 – Present</span><span class="org">Sobha Realty</span></div></div><span class="loc">Hyderabad, India</span><span class="now">Current</span></div>
+      <div class="body">
+        <h3>AI Engineer</h3>
+        <ul class="bul">
+          <li><b>Sales-intelligence dashboard:</b> Built a dashboard that surfaces bottlenecks in the sales process and gives the organisation one shared view of performance.</li>
+          <li><b>CRM and sales tooling:</b> Built custom internal tools across CRM, sales funnels and customer demographic data, improving daily and monthly tracking of sales and team performance.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/Fact-ity.png" alt="Factity logo"></span><div class="mt"><span class="when">Sep 2024 – Present</span><span class="org">Factity</span></div></div><span class="loc">Milton Keynes, UK</span></div>
+      <div class="body">
+        <h3>AI Developer (Independent Contractor)</h3>
+        <ul class="bul two">
+          <li><b>AI safety non-profit:</b> Built the landing page and backend for Factity, a non-profit AI safety platform.</li>
+          <li><b>Grants and proposals:</b> Wrote research proposals, grants and bids, and published documentation sites on prompting, LoRA and agents.</li>
+          <li><b>Client delivery:</b> Built a real-time flood monitoring dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
+          <li><b>Talks:</b> Spoke at conferences on agentic capabilities, interpretability, fine-tuning and tokenisation.</li>
+          <li><b>Document tools:</b> Built a RAG engine that answers questions from private documents on a locally run LLM, and OCR that fills records from blurred scans.</li>
+          <li><b>AI benchmarks tracker:</b> Compares models across 2,827 records, 40 benchmarks and 33 capabilities, using data from leading AI labs.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/figg.jpeg" alt="Figg Wealth logo"></span><div class="mt"><span class="when">Oct 2023 – Sep 2024</span><span class="org">Figg Wealth</span></div></div><span class="loc">Birmingham, UK</span></div>
+      <div class="body">
+        <h3>Quantitative Developer</h3>
+        <ul class="bul">
+          <li><b>News pipeline and interface:</b> Turned streamed financial news into real-time sentiment for FTSE 100 companies, with an interactive view for portfolio managers by sector and time frame.</li>
+          <li><b>Stakeholders:</b> Managed stakeholder relationships to keep the work aligned with their goals.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/blockchain.png" alt="Blockchain Advisors logo"></span><div class="mt"><span class="when">Feb 2024 – Apr 2024</span><span class="org">Blockchain Advisors</span></div></div><span class="loc">Birmingham, UK</span></div>
+      <div class="body">
+        <h3>Software Engineer</h3>
+        <ul class="bul">
+          <li><b>Automation &amp; RPA:</b> Automated document generation with Python docx modules, producing investment reports for 100+ firms across the EU and UK.</li>
+          <li><b>ETL and local LLMs:</b> Built ETL pipelines that cut data-cleaning time by 50%; prototyped locally run LLMs with Ollama and LangChain.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="../docs/images/work/uni.png" alt="Birla Institute of Technology logo"></span><div class="mt"><span class="when">Jul 2021 – Jul 2023</span><span class="org">Birla Institute of Technology</span></div></div><span class="loc">Ranchi, India</span></div>
+      <div class="body">
+        <h3>Machine Learning Research Assistant</h3>
+        <ul class="bul">
+          <li><b>Modelling:</b> Built a physics-informed model of population dynamics and analysed the stability of its solutions; ranked regions by carbon footprint with decision models.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot"><span class="word">Mukul Namagiri</span><span>mukul.namagiri.pm@gmail.com · +91-9550121741</span></footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">✕</span><span class="lbl">Curriculum Vitae</span><span class="x">·</span><span class="lbl for">Prepared for Geodesic Research</span>
+    <span class="pg"><span>02</span> / 02</span>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>03</span><h2>Education</h2></div>
+    <div class="edu">
+      <article class="deg feat">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="../docs/images/work/bcu.jpg" alt="Birmingham City University logo"></span><h3>Birmingham City University</h3></div>
+        <span class="loc">Birmingham, United Kingdom</span>
+        <span class="when">September 2023 - January 2024</span>
+        <p class="what">MSc Artificial Intelligence, Merit</p>
+        <p class="courses"><span class="k">Courses:</span> Python, Applied AI, AI safety, Machine Learning, Fin Tech, Risk and Portfolio Management</p>
+      </article>
+      <article class="deg">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="../docs/images/education/uni.png" alt="Birla Institute of Technology logo"></span><h3>Birla Institute of Technology</h3></div>
+        <span class="loc">Ranchi, India</span>
+        <span class="when">July 2020 - June 2023</span>
+        <p class="what">BSc Mathematics and Computer Science, GPA 9.0</p>
+        <p class="courses"><span class="k">Courses:</span> Operating Systems, Data Structures and Algorithms, DBMS and Networking, Mathematical Analysis and Algebra</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>04</span><h2>Projects</h2></div>
+    <div class="proj">
+      <article class="pc">
+        <h3>Fellowship programme plan</h3>
+        <span class="tag">Operations, planning exercise</span>
+        <p>21 documents for running a 12-week AI safety fellowship: selection rubric, interviews, onboarding, mentor contracts, budget controls and risk register. Written as a work task; the programme was not run.</p>
+        <p class="tech"><b>Source:</b> github.com/Mukullight/<wbr>apart-research-example-repository</p>
+      </article>
+      <article class="pc">
+        <h3>EU AI Act × G7 Hiroshima Process</h3>
+        <span class="tag">AI governance, knowledge graph</span>
+        <p>An interactive knowledge graph comparing two AI governance frameworks side by side.</p>
+        <p class="tech"><b>Live:</b> factity.github.io/commonanity-analysis</p>
+      </article>
+      <article class="pc">
+        <h3>TokViz</h3>
+        <span class="tag">Interpretability, LLM tools</span>
+        <p>A side-by-side view of how different language models tokenise the same text, colour-coded so patterns are easy to spot.</p>
+        <p class="tech"><b>Tech:</b> Next.js, React, Transformers, Python, LLM APIs</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>05</span><h2>Skills</h2></div>
+    <div class="skills sklist">
+      <div class="skr"><h4>Operations</h4><p>Project planning, budgets, vendor requirements, access control, process automation, CRM, event management, ClickUp</p></div>
+      <div class="skr"><h4>People &amp; communication</h4><p>Stakeholder management, training, technical workshops, public speaking, executive presentations, technical writing, grant and bid writing</p></div>
+      <div class="skr"><h4>Security &amp; compliance</h4><p>ISO/IEC 42001, NIST AI RMF, EU AI Act, OWASP LLM Top-10, MITRE ATLAS, SaferAI Framework, security questionnaires, RFPs</p></div>
+      <div class="skr"><h4>Cloud &amp; infrastructure</h4><p>AWS (SageMaker, S3, Rekognition), Google Cloud, Azure security principles, Render, Linux, Docker, Kubernetes, OpenShift</p></div>
+      <div class="skr"><h4>Automation &amp; data</h4><p>Python, SQL, Airflow, pandas, docx automation, REST APIs, PostgreSQL, Redis, MongoDB, Neo4j, DuckDB, Plotly, Dash</p></div>
+      <div class="skr"><h4>AI safety &amp; evaluation</h4><p>Inspect, Promptfoo, DeepEval, lm-evaluation-harness, HELM, Garak, PyRIT, TransformerLens, SAELens, Langfuse</p></div>
+      <div class="skr"><h4>Machine learning</h4><p>PyTorch, TensorFlow, scikit-learn, Hugging Face, LangChain, Ollama, RAG, OCR, reinforcement learning</p></div>
+      <div class="skr"><h4>Languages &amp; web</h4><p>Python, TypeScript, JavaScript, SQL, Cypher, Java, C#, C, HTML, CSS, LaTeX; Django, Flask, Next.js, React</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="bottom">
+      <div class="mini">
+        <h4><span class="tri"></span>Volunteer Experience</h4>
+        <div class="v">
+          <div class="top"><span class="vorg"><span class="logo sm"><img src="../docs/images/work/saint-francis-hospice.png" alt="Saint Francis Hospice logo"></span><span class="org">Saint Francis Hospice</span></span><span class="when">2025 – Present</span></div>
+          <span class="role-t">Charity Volunteer · London, United Kingdom</span>
+          <p><b>Fundraising Support:</b> Assisting in the operations of the charity shop to raise essential funds for hospice care and community outreach programmes.</p>
+        </div>
+        <div class="v">
+          <div class="top"><span class="vorg"><span class="logo sm"><img src="../docs/images/education/sds.png" alt="Society for Data Science logo"></span><span class="org">Society for Data Science</span></span><span class="when">2020 – Present</span></div>
+          <span class="role-t">Volunteer Educator · Ranchi, India</span>
+          <p><b>Mentorship &amp; Open Source:</b> Organising technical events and teaching classes for junior developers; leading several non-profit open-source projects.</p>
+        </div>
+        <div class="v">
+          <div class="top"><span class="vorg"><span class="logo sm"><img src="../docs/images/education/ims.jpeg" alt="Indian Mathematical Society logo"></span><span class="org">Indian Mathematical Society</span></span><span class="when">2022</span></div>
+          <span class="role-t">Lecturer &amp; Coordinator · India</span>
+          <p><b>Teaching &amp; Events:</b> Taught supervised learning (loss functions); coordinated scheduling, the website, events and volunteers.</p>
+        </div>
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Publications</h4>
+        <ul>
+          <li><span class="n">01</span><span><b>Role of ecosystem services by bats in crop pest management</b> – co-author, <i>Discontinuity, Nonlinearity, and Complexity</i> 15(2), 2026.</span></li>
+          <li><span class="n">02</span><span><b>Synthetic minority oversampling using a multivariate Gaussian distribution</b> – paper, 2023.</span></li>
+        </ul>
+        <h4><span class="tri"></span>Python Packages</h4>
+        <ul>
+          <li><span class="n">01</span><span><b>NULLVAL:</b> Open-source library for automated data cleaning, outlier treatment and null-value replacement in dataframes.</span></li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Certificates</h4>
+        <ul>
+          <li><span class="n">01</span><span>AI Explainability 360 for AI and ML – IBM</span></li>
+          <li><span class="n">02</span><span>Python for Data Science &amp; Algorithms – GeeksforGeeks</span></li>
+        </ul>
+        <h4><span class="tri"></span>Awards</h4>
+        <ul>
+          <li><span class="n">01</span><span>Winner, ELAN Hackathon – OfS, IBM, United Kingdom</span></li>
+          <li><span class="n">02</span><span>Postgraduate Data Science Scholarship – Office for Students, UK</span></li>
+          <li><span class="n">03</span><span>Selected for the MTTS Programme (Level 1) – IIT Madras</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <footer class="foot"><span class="word">Mukul Namagiri</span><a href="https://mukullight.github.io/geodesic_cv/">mukullight.github.io/geodesic_cv · github.com/mukullight</a></footer>
+</section>
+
+</body>
+</html>
