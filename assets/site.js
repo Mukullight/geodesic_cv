@@ -164,3 +164,83 @@
   }), { threshold: .4 });
   figs.forEach(f => { f.classList.add('wait'); io.observe(f); });
 })();
+
+// home: a slowly turning geodesic dome behind the name. Now and then it traces the
+// shortest route along its struts between two joints.
+(() => {
+  const c = document.querySelector('.dome');
+  if (!c) return;
+  const g = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // an icosahedron standing on a corner, each face split into N x N triangles and pushed out to the sphere
+  const N = 7, ring = (y, a) => [0, 1, 2, 3, 4].map(k => [Math.cos(a + k * 1.2566) * .8944, y, Math.sin(a + k * 1.2566) * .8944]);
+  const top = [0, 1, 0], bot = [0, -1, 0], A = ring(.4472, 0), B = ring(-.4472, .6283), faces = [];
+  for (let k = 0; k < 5; k++) { const n = (k + 1) % 5; faces.push([top, A[k], A[n]], [A[k], B[k], A[n]], [B[k], B[n], A[n]], [bot, B[k], B[n]]); }
+  const pts = [], at = new Map(), links = new Map();
+  const add = p => {
+    const l = Math.hypot(...p), q = p.map(v => v / l), k = q.map(v => Math.round(v * 1e3) + 0).join();
+    if (!at.has(k)) { at.set(k, pts.length); pts.push(q); }
+    return at.get(k);
+  };
+  for (const [a, b, d] of faces) {
+    const id = (i, j) => add([0, 1, 2].map(m => (a[m] * (N - i - j) + b[m] * i + d[m] * j) / N));
+    for (let i = 0; i < N; i++) for (let j = 0; i + j < N; j++) {
+      const t = [id(i, j), id(i + 1, j), id(i, j + 1)];
+      if (t.every(v => pts[v][1] > -.22)) [[0, 1], [1, 2], [0, 2]].forEach(([x, y]) => links.set(Math.min(t[x], t[y]) + '-' + Math.max(t[x], t[y]), [t[x], t[y]]));
+    }
+  }
+  const edges = [...links.values()], next = pts.map(() => []);
+  edges.forEach(([a, b]) => { const w = Math.hypot(...pts[a].map((v, m) => v - pts[b][m])); next[a].push([b, w]); next[b].push([a, w]); });
+  const joints = pts.map((_, i) => i).filter(i => next[i].length && pts[i][1] > .1);
+  const shortest = (from, to) => { // Dijkstra
+    const cost = new Map([[from, 0]]), back = {}, done = new Set();
+    for (;;) {
+      let u = -1;
+      cost.forEach((v, k) => { if (!done.has(k) && (u < 0 || v < cost.get(u))) u = k; });
+      if (u < 0) return [];
+      if (u === to) break;
+      done.add(u);
+      next[u].forEach(([v, w]) => { const n = cost.get(u) + w; if (n < (cost.get(v) ?? 9)) { cost.set(v, n); back[v] = u; } });
+    }
+    const out = [to];
+    while (out[0] !== from) out.unshift(back[out[0]]);
+    return out;
+  };
+  const pick = () => {
+    const a = joints[Math.random() * joints.length | 0], far = joints.filter(j => Math.hypot(...pts[j].map((v, m) => v - pts[a][m])) > 1);
+    return shortest(a, far[Math.random() * far.length | 0]);
+  };
+  let w, h, route = pick(), born = 0, seen = true, last = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  const draw = t => {
+    const R = Math.min(w * .43, h * .37), spin = t * 5e-5 + .4, cs = Math.cos(spin), sn = Math.sin(spin), ct = Math.cos(.36), st = Math.sin(.36);
+    const P = pts.map(([x, y, z]) => { const X = x * cs - z * sn, Z = x * sn + z * cs; return [w / 2 + X * R, h * .57 - (y * ct - Z * st) * R, Z * ct + y * st, X]; });
+    // struts are grouped by strength: strong at the rim, faint behind the words and towards the base
+    const groups = Array.from({ length: 9 }, () => new Path2D());
+    for (const [a, b] of edges) {
+      const p = P[a], q = P[b], up = Math.min(1, (pts[a][1] + pts[b][1] + .4) / .9), rim = 1 - Math.abs(p[2] + q[2]) / 2;
+      const s = groups[Math.max(0, Math.min(8, Math.round((.18 + .82 * rim * rim) * up * 8)))];
+      s.moveTo(p[0], p[1]); s.lineTo(q[0], q[1]);
+    }
+    g.clearRect(0, 0, w, h); g.lineWidth = 1; g.lineCap = g.lineJoin = 'round';
+    groups.forEach((s, i) => { g.strokeStyle = `rgba(21,77,57,${.03 + i * .037})`; g.stroke(s); });
+    const age = still ? 3 : (t - born) / 1000, fade = Math.min(1, Math.max(0, 7 - age)), len = Math.min(1, age / 2.4) * (route.length - 1);
+    if (age > 7.4) { route = pick(); born = t; }
+    // the route is strong at the rim and fades where it passes behind the name
+    const ink = p => `rgba(21,77,57,${(.1 + .75 * (1 - Math.abs(p[2])) ** 1.5) * fade})`;
+    g.lineWidth = 2.2;
+    route.forEach((v, i) => {
+      if (!i || i > Math.ceil(len)) return;
+      const p = P[v], q = P[route[i - 1]], k = Math.min(1, len - i + 1);
+      g.strokeStyle = ink([0, 0, (p[2] + q[2]) / 2]);
+      g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k); g.stroke();
+    });
+    [0, route.length - 1].forEach(i => { if (i <= len) { const p = P[route[i]]; g.fillStyle = ink(p); g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill(); } });
+  };
+  const loop = t => { if (!seen) return; if (t - last > 30) { last = t; draw(t); } requestAnimationFrame(loop); };
+  size(); draw(0);
+  window.addEventListener('resize', () => { size(); draw(last); });
+  if (!still) {
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe(c);
+    requestAnimationFrame(loop);
+  }
+})();
