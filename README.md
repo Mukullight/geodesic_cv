@@ -20,8 +20,8 @@ mkdocs gh-deploy                # publish to the gh-pages branch
 
 - The CV is one HTML page, `application/cv.html`. It must stay within two A4 pages, and the letter within one; the build stops if either runs over.
 - The cover letter text lives in two places: `application/letter_body.html` (PDF) and `docs/about_me/me.md` (site).
-- The home page search and the globe both read the `finder-data` JSON at the end of the hero in `docs/index.md`. The visible list above it is the version shown without JavaScript, so change both.
+- The home page drawing is an icosahedron (20 triangles) laid flat. Its line is a true shortest path on the solid, so if you move the end points, check that still holds.
 
-Icons on the Skills page are from [Lucide](https://lucide.dev) (ISC). Fonts are Cormorant, Karla and JetBrains Mono, from Google Fonts.
+Icons on the Skills page are from [Lucide](https://lucide.dev) (ISC). Fonts are Jost, Karla and JetBrains Mono on the site, and Cormorant and Karla in the PDFs, all from Google Fonts.
 
 This is a personal application and is not affiliated with Geodesic Research.

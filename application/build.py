@@ -6,8 +6,8 @@
     letter_body.html + print.css   -> docs/assets/Mukul_Namagiri_Cover_Letter_Geodesic.pdf
     og_card.html                   -> docs/assets/og-image.jpg
 
-dome.svg is the geodesic line art behind all three. Needs google-chrome,
-pdfinfo and Pillow.
+dome.svg is the line art behind the CV and letter, net.svg the unfolded globe
+on the card. Needs google-chrome, pdfinfo and Pillow.
 """
 import re
 import subprocess

@@ -4,7 +4,7 @@ site_author: Mukul Namagiri
 site_url: https://mukullight.github.io/geodesic_cv/
 use_directory_urls: true
 
-# Custom theme: warm off-white pages, green bands, light Cormorant headings.
+# Custom theme: flat planes of colour, bold Jost headings.
 # Everything lives in ./theme (template) and ./docs/assets (css / js).
 theme:
   name: null
