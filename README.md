@@ -21,6 +21,9 @@ mkdocs gh-deploy                # publish to the gh-pages branch
 - The CV is one HTML page, `application/cv.html`. It must stay within two A4 pages, and the letter within one; the build stops if either runs over.
 - The cover letter text lives in two places: `application/letter_body.html` (PDF) and `docs/about_me/me.md` (site).
 - The home page follows the layout of geodesicresearch.ai. The dome behind the name is drawn at the end of `site.js`, and the line on it is a computed shortest path.
+- The three scenes on the home page are drawn by `docs/assets/scenes.js`, one for each of three Geodesic papers. The busts and the knight are triangle meshes made by `python3 application/scenes/build_mesh.py` (needs numpy, scipy and Pillow). Visitors who ask for reduced motion get still pictures.
+
+The busts of Plato and Aristotle come from public domain photographs on Wikimedia Commons: "Plato Silanion Musei Capitolini MC1377.png" and "Aristotle Altemps Inv8575 (png).png".
 
 Icons on the Skills page are from [Lucide](https://lucide.dev) (ISC). Fonts are Cormorant, Karla and JetBrains Mono, from Google Fonts.
 

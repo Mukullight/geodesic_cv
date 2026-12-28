@@ -16,6 +16,21 @@
         <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it.</p>
       </div>
     </div>
+    <div class="lore" id="research">
+      <h2>Three of Geodesic’s papers, as I picture them</h2>
+      <a class="scene" data-scene="shoggoth" href="https://alignmentpretraining.ai/" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>It becomes what it reads</h3><p>A model that reads more about misaligned AI becomes more misaligned. Add stories of well-behaved AI and misaligned answers fall from 45% to 9%.</p><p class="src">Alignment Pretraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+      <a class="scene" data-scene="ward" href="https://arxiv.org/pdf/2609.15886" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>The knight at the ward</h3><p>Teach a model that unsafe behaviour belongs behind one special token, and less of it gets out while harmless habits still pass. The ward leaks a little, as the paper says.</p><p class="src">Inoculation Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+      <a class="scene wide" data-scene="laws" href="https://arxiv.org/pdf/2607.26654" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>Good, even when nobody can see</h3><p>Plato’s <em>Republic</em> is <em>Politeia</em> in Greek, often translated “constitution”. In it, the ring of Gyges makes its wearer invisible, and Plato asks who would still be just. Models taught a constitution during midtraining blackmailed less than the control, even after more training.</p><p class="src">Constitutional Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+    </div>
   </div>
 </section>
 

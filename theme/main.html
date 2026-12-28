@@ -121,5 +121,10 @@
   </div>
 
   <script src="{{ 'assets/site.js' | url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}" defer></script>
+  {% if page and page.is_homepage %}
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap" rel="stylesheet">
+  <script src="{{ 'assets/scenes-mesh.js' | url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}" defer></script>
+  <script src="{{ 'assets/scenes.js' | url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}" defer></script>
+  {% endif %}
 </body>
 </html>
