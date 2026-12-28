@@ -10,8 +10,8 @@ h1 { font: 300 38pt/1 Cormorant, Georgia, serif; letter-spacing: -.015em; }
 .for { font-size: 9.6pt; }
 .contact { display: flex; justify-content: space-between; margin-top: 6mm; padding-top: 2.6mm; border-top: .25mm solid #CBBCAC; font-size: 8.6pt; }
 main { padding: 6mm 16mm 0; }
-.letter main { padding: 10mm 25mm 0; }
-.letter main p { font-size: 10.3pt; line-height: 1.52; margin-bottom: 3.3mm; text-wrap: pretty; }
+.letter main { padding: 8mm 25mm 0; }
+.letter main p { font-size: 10pt; line-height: 1.5; margin-bottom: 3mm; text-wrap: pretty; }
 .letter .letter-sign { margin-top: 5mm; }
 .letter-sign strong { font: 500 19pt/1.4 Cormorant, Georgia, serif; letter-spacing: -.02em; }
 h1 em { font-weight: 400; color: #154D39; }

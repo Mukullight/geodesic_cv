@@ -12,17 +12,15 @@
   <div class="wrap">
     <p class="kicker">About me</p>
     <div class="about">
-      <h2>I’d like to run <em>operations for AI safety</em> full time: the budgets, vendors, systems and people that let researchers get on with their work.</h2>
       <div>
         <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it.</p>
       </div>
     </div>
-    <div class="months" id="plan">
-      <p class="kicker">My first six months</p>
-      <div><p class="num">Month 1</p><h3>Find out what’s true</h3><p>List every device, cloud account and tool, and who can reach model weights, datasets and partner information. Ask each person what slows them down. Put every filing, renewal and contract date for both entities in one calendar.</p></div>
-      <div><p class="num">Months 2–3</p><h3>Fix the basics, then certify them</h3><p>Close the gaps against the five Cyber Essentials controls, pass the self-assessment, and book the Plus audit, due within three months of it. Turn joining and leaving into checklists. Rebuild one hiring round, with structured interviews and a reply to everyone.</p></div>
-      <div><p class="num">Months 4–6</p><h3>Make it routine</h3><p>Complete Cyber Essentials Plus, then weigh ISO 27001 against SOC 2 by what partners ask for. Run every open role through one tracked pipeline. Write each process down well enough that someone else could run it.</p></div>
-      <p class="months-note">A draft from outside, based on the job description. I’d expect the COO to rewrite half of it in the first week. Employment law, tax, charity rules and immigration need a specialist: my job there is to spot the question early and write a clear brief.</p>
+    <div class="why" id="why">
+      <h2>Why I’d be a great fit</h2>
+      <div><h3>I care about the mission</h3><p>I’ve asked myself quite a few times: would I let an AI perform a life-saving surgery on me? It may be far better than a human surgeon, but does it have the intention to save my life? That question led me to interpretability, and it’s why I want to work in AI safety.</p></div>
+      <div><h3>I’ve done the organising</h3><p>I’ve tracked budgets, written grant proposals and tenders, and kept funders, engineers and policy stakeholders aligned. For the Indian Mathematical Society’s 2022 conference I contacted universities across India, arranged accommodation, allocated rooms and scheduled the papers.</p></div>
+      <div><h3>I understand the research</h3><p>I’ve worked on evaluation, interpretability, alignment and red teaming, and built a platform that tracks AI progress across 40 benchmarks and 33 capabilities. When a researcher needs compute, a new tool or access to a model, I can follow what they’re asking for and why.</p></div>
     </div>
   </div>
 </section>
