@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="lore" id="research">
-      <h2>Three of Geodesic’s papers, as I picture them</h2>
+      <h2>Research I particularly like from Geodesic</h2>
       <a class="scene" data-scene="shoggoth" href="https://alignmentpretraining.ai/" target="_blank" rel="noopener">
         <canvas aria-hidden="true"></canvas>
         <div class="scene-text"><h3>It becomes what it reads</h3><p>A model that reads more about misaligned AI becomes more misaligned. Add stories of well-behaved AI and misaligned answers fall from 45% to 9%.</p><p class="src">Alignment Pretraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
