@@ -14,8 +14,7 @@
     <div class="about">
       <h2>I’d like to run <em>operations for AI safety</em> full time: the budgets, vendors, systems and people that let researchers get on with their work.</h2>
       <div>
-        <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it. My <a href="about_me/me/">cover letter</a> says why I want to do that at Geodesic.</p>
-        <p>I’m based in India and took my master’s in Birmingham. I would relocate to Cambridge, London or the Bay Area, and would need visa sponsorship.</p>
+        <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it.</p>
       </div>
     </div>
     <div class="months" id="plan">
