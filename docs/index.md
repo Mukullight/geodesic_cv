@@ -54,7 +54,6 @@
     <h2>Read the full application</h2>
     <ul class="papers">
       <li><h3>Curriculum vitae</h3><a class="more" href="assets/Mukul_Namagiri_CV_Geodesic.pdf" target="_blank" rel="noopener">View <span aria-hidden="true">↗</span><span class="sr"> Curriculum vitae</span></a><a class="solid" href="assets/Mukul_Namagiri_CV_Geodesic.pdf" download>Download<span class="sr"> Curriculum vitae</span></a></li>
-      <li><h3>Cover letter</h3><a class="more" href="about_me/me/">Read <span aria-hidden="true">→</span><span class="sr"> Cover letter</span></a><a class="solid" href="assets/Mukul_Namagiri_Cover_Letter_Geodesic.pdf" download>Download<span class="sr"> Cover letter</span></a></li>
       <li><h3>Fellowship programme plan</h3><a class="more" href="research/research/#fellowship-plan">Details <span aria-hidden="true">→</span><span class="sr"> Fellowship programme plan</span></a><a class="solid" href="https://github.com/Mukullight/apart-research-example-repository" target="_blank" rel="noopener">Open<span class="sr"> Fellowship programme plan</span></a></li>
     </ul>
   </div>

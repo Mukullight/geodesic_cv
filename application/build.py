@@ -3,7 +3,7 @@
     python3 application/build.py
 
     cv.html                        -> docs/assets/Mukul_Namagiri_CV_Geodesic.pdf
-    letter_body.html + print.css   -> docs/assets/Mukul_Namagiri_Cover_Letter_Geodesic.pdf
+    letter_body.html + print.css   -> application/Mukul_Namagiri_Cover_Letter_Geodesic.pdf (not on the site)
     og_card.html                   -> docs/assets/og-image.jpg
 
 dome.svg is the geodesic line art behind all three. Needs google-chrome,
@@ -48,10 +48,10 @@ def pages(pdf):
     return int(re.search(r'Pages:\s+(\d+)', info).group(1))
 
 
-def print_pdf(src, name, max_pages):
-    chrome(src, '--no-pdf-header-footer', f'--print-to-pdf={OUT / name}')
-    n = pages(OUT / name)
-    print(f'wrote {OUT / name} ({n} page{"s" if n > 1 else ""})')
+def print_pdf(src, name, max_pages, out=OUT):
+    chrome(src, '--no-pdf-header-footer', f'--print-to-pdf={out / name}')
+    n = pages(out / name)
+    print(f'wrote {out / name} ({n} page{"s" if n > 1 else ""})')
     if n > max_pages:
         sys.exit(f'{name} runs to {n} pages; trim it to {max_pages}.')
 
@@ -62,7 +62,7 @@ def letter():
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / 'letter.html'
         src.write_text(html)
-        print_pdf(src, 'Mukul_Namagiri_Cover_Letter_Geodesic.pdf', 1)
+        print_pdf(src, 'Mukul_Namagiri_Cover_Letter_Geodesic.pdf', 1, HERE)
 
 
 def cv():

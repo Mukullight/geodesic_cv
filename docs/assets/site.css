@@ -579,20 +579,6 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
 .featured-grid .post-feature .post-thumb img { object-fit: contain; object-position: center; }
 .featured-grid .post-feature .post-thumb::after { display: none; }
 
-/* Cover letter */
-.letter { max-width: 760px; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.7; color: var(--ink); }
-.letter p { margin: 0 0 1.1em; text-wrap: pretty; }
-.letter h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; margin: 2em 0 .7em; }
-.letter .bullets { margin: 0 0 1.2em; }
-.letter .bullets li { font-size: inherit; line-height: 1.6; }
-.letter-meta { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2em !important; }
-.letter-sign { margin-top: 2em !important; }
-.letter-sign strong { font-weight: 500; }
-.letter-list { margin: 0 0 1.2em; padding-left: 1.3em; }
-.letter-list li { margin-bottom: .9em; padding-left: .3em; }
-.letter-list li::marker { color: var(--accent); font-weight: 500; }
-
-
 /* dates, counts and tags */
 .role-meta .when, .project-body .n, .post-no, .proj-acc summary .n, .writing-list .n, .filter span { font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; }
 .post-tag, .project-media .badge, .chip.hot, .post-wip .post-thumb::before { font-family: var(--font-body); font-weight: 400; letter-spacing: .03em; }
@@ -601,10 +587,6 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
 .dark .chip.hot { background: var(--copper); border-color: var(--copper); color: var(--ink); }
 .dark .post { color: #fff; }
 .featured-grid .post:not(.post-feature), .post-section:not(.dark) .post:not(.post-feature):not(.post-wip) { color: var(--ink); --accent: var(--brand); --muted: #6E4C4B; }
-.letter { max-width: 680px; }
-.letter p { color: var(--ink); }
-.letter-meta { font-family: var(--font-body); font-size: 12px; letter-spacing: .04em; }
-.letter-sign strong { font: 500 30px/1.4 var(--font-display); letter-spacing: -.02em; }
 
 .browser { --muted: #6E4C4B; color: var(--ink); }
 .footer-talk { border-top: 1px solid rgba(255,255,255,.22); }
@@ -735,7 +717,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
   .rag-notes li + li { border-top: 1px solid var(--rule-dark); }
 }
 
-.role-body a, .letter a, .tagline a { color: var(--brand); text-underline-offset: 3px; }
+.role-body a, .tagline a { color: var(--brand); text-underline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ==========================================================================

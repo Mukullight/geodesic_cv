@@ -11,7 +11,6 @@
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2 reveal">Operations work, across roles</h2></div>
-      <p class="side reveal">None of these jobs had operations in the title. This is the operations work inside them.</p>
     </div>
     <div class="kv reveal">
       <div><span class="k">Projects</span><span class="v">Scope, budgets, approvals, assets, schedules, stand-ups, and changing the plan when requirements change.</span></div>
