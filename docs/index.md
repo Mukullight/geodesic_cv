@@ -16,21 +16,6 @@
         <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it.</p>
       </div>
     </div>
-    <div class="lore" id="research">
-      <h2>Research I particularly like from Geodesic</h2>
-      <a class="scene" data-scene="shoggoth" href="https://alignmentpretraining.ai/" target="_blank" rel="noopener">
-        <canvas aria-hidden="true"></canvas>
-        <div class="scene-text"><h3>It becomes what it reads</h3><p>A model that reads more about misaligned AI becomes more misaligned. Add stories of well-behaved AI and misaligned answers fall from 45% to 9%.</p><p class="src">Alignment Pretraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
-      </a>
-      <a class="scene" data-scene="ward" href="https://arxiv.org/pdf/2609.15886" target="_blank" rel="noopener">
-        <canvas aria-hidden="true"></canvas>
-        <div class="scene-text"><h3>The knight at the ward</h3><p>Teach a model that unsafe behaviour belongs behind one special token, and less of it gets out while harmless habits still pass. The ward leaks a little, as the paper says.</p><p class="src">Inoculation Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
-      </a>
-      <a class="scene wide" data-scene="laws" href="https://arxiv.org/pdf/2607.26654" target="_blank" rel="noopener">
-        <canvas aria-hidden="true"></canvas>
-        <div class="scene-text"><h3>Good, even when nobody can see</h3><p>Plato’s <em>Republic</em> is <em>Politeia</em> in Greek, often translated “constitution”. In it, the ring of Gyges makes its wearer invisible, and Plato asks who would still be just. Models taught a constitution during midtraining blackmailed less than the control, even after more training.</p><p class="src">Constitutional Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -72,5 +57,25 @@
       <li><h3>Cover letter</h3><a class="more" href="about_me/me/">Read <span aria-hidden="true">→</span><span class="sr"> Cover letter</span></a><a class="solid" href="assets/Mukul_Namagiri_Cover_Letter_Geodesic.pdf" download>Download<span class="sr"> Cover letter</span></a></li>
       <li><h3>Fellowship programme plan</h3><a class="more" href="research/research/#fellowship-plan">Details <span aria-hidden="true">→</span><span class="sr"> Fellowship programme plan</span></a><a class="solid" href="https://github.com/Mukullight/apart-research-example-repository" target="_blank" rel="noopener">Open<span class="sr"> Fellowship programme plan</span></a></li>
     </ul>
+  </div>
+</section>
+
+<section class="home-sec" id="research">
+  <div class="wrap">
+    <div class="lore">
+      <h2>Research I particularly like from Geodesic</h2>
+      <a class="scene" data-scene="shoggoth" href="https://alignmentpretraining.ai/" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>It becomes what it reads</h3><p>A model that reads more about misaligned AI becomes more misaligned. Add stories of well-behaved AI and misaligned answers fall from 45% to 9%.</p><p class="src">Alignment Pretraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+      <a class="scene" data-scene="ward" href="https://arxiv.org/pdf/2609.15886" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>The knight at the ward</h3><p>Teach a model that unsafe behaviour belongs behind one special token, and less of it gets out while harmless habits still pass. The ward leaks a little, as the paper says.</p><p class="src">Inoculation Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+      <a class="scene wide" data-scene="laws" href="https://arxiv.org/pdf/2607.26654" target="_blank" rel="noopener">
+        <canvas aria-hidden="true"></canvas>
+        <div class="scene-text"><h3>Good, even when nobody can see</h3><p>Plato’s <em>Republic</em> is <em>Politeia</em> in Greek, often translated “constitution”. In it, the ring of Gyges makes its wearer invisible, and Plato asks who would still be just. Models taught a constitution during midtraining blackmailed less than the control, even after more training.</p><p class="src">Constitutional Midtraining <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></p></div>
+      </a>
+    </div>
   </div>
 </section>
