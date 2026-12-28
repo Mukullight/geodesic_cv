@@ -766,11 +766,6 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
 .about p a { font-weight: 600; color: var(--brand); text-decoration: none; }
 .about p a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin-top: 36px; padding-top: 48px; border-top: 1px solid var(--warm); scroll-margin-top: 72px; }
-.why h2 { grid-column: 1 / -1; margin-bottom: 28px; }
-.why h3 { margin-bottom: 10px; font-size: clamp(22px, 1.8vw, 25px); font-weight: 500; line-height: 1.24; color: var(--brand); }
-.why p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
-
 .feed { list-style: none; margin-top: 32px; border-bottom: 1px solid var(--warm); }
 .feed li { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 0 24px; align-items: start; padding: 20px 0; border-top: 1px solid var(--warm); }
 .pill { --tag: var(--brand); justify-self: start; margin-top: 4px; padding: 5px 11px; border: 1px solid color-mix(in srgb, var(--tag) 40%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--tag) 8%, transparent); font-size: 12.5px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--tag); }
@@ -806,8 +801,6 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
 @media (max-width: 960px) { .people { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
 @media (max-width: 760px) {
   .hero-label { letter-spacing: .16em; line-height: 1.7; }
-  .why { grid-template-columns: minmax(0, 1fr); }
-  .why > div + div { margin-top: 32px; }
   .feed li { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; }
   .feed li > div { grid-column: 1 / -1; grid-row: 2; }
   .extra { padding: 0; }

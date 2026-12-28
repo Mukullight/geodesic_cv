@@ -16,12 +16,6 @@
         <p>I’m an AI engineer, and a good part of my work has always been the work around the code: scoping it, budgeting for it, getting it approved, running the stand-ups, writing it up and helping other people use it.</p>
       </div>
     </div>
-    <div class="why" id="why">
-      <h2>Why I’d be a great fit</h2>
-      <div><h3>I care about the mission</h3><p>I’ve asked myself quite a few times: would I let an AI perform a life-saving surgery on me? It may be far better than a human surgeon, but does it have the intention to save my life? That question led me to interpretability, and it’s why I want to work in AI safety.</p></div>
-      <div><h3>I’ve done the organising</h3><p>I’ve tracked budgets, written grant proposals and tenders, and kept funders, engineers and policy stakeholders aligned. For the Indian Mathematical Society’s 2022 conference I contacted universities across India, arranged accommodation, allocated rooms and scheduled the papers.</p></div>
-      <div><h3>I understand the research</h3><p>I’ve worked on evaluation, interpretability, alignment and red teaming, and built a platform that tracks AI progress across 40 benchmarks and 33 capabilities. When a researcher needs compute, a new tool or access to a model, I can follow what they’re asking for and why.</p></div>
-    </div>
   </div>
 </section>
 
