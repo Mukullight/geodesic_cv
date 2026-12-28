@@ -1,0 +1,76 @@
+# The bookshelf: every book, its citation, and where to get it legally.
+#   pub   edition, publisher, year (left out where a catalogue could not confirm it)
+#   at    link: the author's or publisher's own copy if `free`, otherwise a library catalogue or the publisher
+#   art   which drawing covers.py puts on the cover
+
+- name: AI and machine learning
+  books:
+    - {id: 3, title: "Impromptu: Amplifying Our Humanity Through AI", by: "Reid Hoffman with GPT-4", pub: "Dallepedia, 2023", at: "https://www.impromptubook.com/", free: true, art: strings}
+    - {id: 4, title: "Hands-On Explainable AI (XAI) with Python", by: "Denis Rothman", pub: "Packt, 2020", at: "https://openlibrary.org/works/OL27686824W", art: heat}
+    - {id: 5, title: "Explainable AI: Driving Business Value Through Greater Understanding", by: "PwC", pub: "PwC UK, 2018", at: "https://www.pwc.co.uk/audit-assurance/assets/pdf/explainable-ai-xai.pdf", free: true, art: heat}
+    - {id: 44, title: "Artificial Intelligence: A Modern Approach", by: "Stuart Russell, Peter Norvig", pub: "3rd ed., Prentice Hall, 2010", at: "https://openlibrary.org/works/OL2896994W", art: maze}
+    - {id: 50, title: "Deep Learning", by: "Ian Goodfellow, Yoshua Bengio, Aaron Courville", pub: "MIT Press, 2016", at: "https://www.deeplearningbook.org/", free: true, art: net}
+    - {id: 54, title: "Deep Learning with Python", by: "François Chollet", pub: "Manning, 2017", at: "https://openlibrary.org/works/OL19541947W", art: net}
+    - {id: 7, title: "Practical Deep Learning at Scale with MLflow", by: "Yong Liu", pub: "Packt, 2022", at: "https://openlibrary.org/works/OL28347812W", art: runs}
+    - {id: 20, title: "Understanding Machine Learning: From Theory to Algorithms", by: "Shai Shalev-Shwartz, Shai Ben-David", pub: "Cambridge University Press, 2014", at: "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/index.html", free: true, art: boundary}
+    - {id: 21, title: "Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow", by: "Aurélien Géron", pub: "2nd ed., O’Reilly, 2019", at: "https://openlibrary.org/works/OL20709638W", art: net}
+    - {id: 18, title: "Hands-On Unsupervised Learning Using Python", by: "Ankur A. Patel", pub: "O’Reilly, 2019", at: "https://openlibrary.org/works/OL19541891W", art: clusters}
+    - {id: 6, title: "Mathematics for Machine Learning", by: "Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong", pub: "Cambridge University Press, 2020", at: "https://mml-book.github.io/", free: true, art: contour}
+    - {id: 8, title: "Natural Language Processing with Python", by: "Steven Bird, Ewan Klein, Edward Loper", pub: "O’Reilly, 2009", at: "https://www.nltk.org/book/", free: true, art: words}
+    - {id: 46, title: "Fuzzy Sets and Fuzzy Logic: Theory and Applications", by: "George J. Klir, Bo Yuan", pub: "Prentice Hall, 1995", at: "https://openlibrary.org/works/OL1843086W", art: fuzzy}
+    - {id: 47, title: "First Course on Fuzzy Theory and Applications", by: "Kwang H. Lee", pub: "Springer, 2005", at: "https://openlibrary.org/works/OL5743821W", art: fuzzy}
+
+- name: Mathematics and statistics
+  books:
+    - {id: 1, title: "An Introduction to Mathematical Modeling", by: "Edward A. Bender", pub: "Wiley-Interscience, 1978", at: "https://openlibrary.org/works/OL495587W", art: orbit}
+    - {id: 39, title: "Introduction to Graph Theory", by: "Douglas B. West", pub: "2nd ed., Prentice Hall, 2001", at: "https://openlibrary.org/works/OL2937253W", art: complete}
+    - {id: 38, title: "Three Views of Logic: Mathematics, Philosophy, and Computer Science", by: "Donald W. Loveland, Richard E. Hodel, S. G. Sterrett", pub: "Princeton University Press, 2014", at: "https://openlibrary.org/works/OL17060576W", art: truth}
+    - {id: 34, title: "Linear Algebra", by: "Jim Hefferon", pub: "4th ed., Orthogonal Publishing, 2020", at: "https://hefferon.net/linearalgebra/index.html", free: true, art: lattice}
+    - {id: 36, title: "Linear Algebra", by: "Kenneth Hoffman, Ray Kunze", pub: "2nd ed., Prentice-Hall, 1971", at: "https://openlibrary.org/works/OL3937117W", art: lattice}
+    - {id: 51, title: "Contemporary Abstract Algebra", by: "Joseph A. Gallian", pub: "8th ed., Brooks/Cole, 2012", at: "https://openlibrary.org/works/OL2768662W", art: rosette}
+    - {id: 37, title: "Elementary Number Theory", by: "David M. Burton", pub: "7th ed., McGraw-Hill", at: "https://openlibrary.org/works/OL17795518W", art: primes}
+    - {id: 43, title: "Discrete Mathematical Structures", by: "Bernard Kolman, Robert C. Busby, Sharon Ross", pub: "3rd ed., Prentice Hall, 1996", at: "https://openlibrary.org/works/OL102147W", art: hasse}
+    - {id: 55, title: "A First Course in Complex Analysis with Applications", by: "Dennis G. Zill, Patrick D. Shanahan", pub: "Jones and Bartlett, 2003", at: "https://openlibrary.org/works/OL19493W", art: conformal}
+    - {id: 41, title: "Advanced Engineering Mathematics", by: "H. K. Dass", pub: "S. Chand", at: "https://openlibrary.org/works/OL19790724W", art: waves}
+    - {id: 45, title: "Ordinary and Partial Differential Equations", by: "M. D. Raisinghania", pub: "S. Chand", at: "https://openlibrary.org/works/OL10225459W", art: field}
+    - {id: 56, title: "Integral Equations and Boundary Value Problems", by: "M. D. Raisinghania", pub: "S. Chand", at: "https://www.schandpublishing.com/books/higher-education/mathematics/integral-equations-boundary-value-problems/9789352838950", art: strips}
+    - {id: 30, title: "Elements of Partial Differential Equations", by: "Ian N. Sneddon", pub: "First published by McGraw-Hill, 1957", at: "https://openlibrary.org/works/OL2908503W", art: surface}
+    - {id: 57, title: "Introduction to Partial Differential Equations", by: "K. Sankara Rao", pub: "3rd ed., PHI Learning, 2011", at: "https://openlibrary.org/works/OL22712429W", art: surface}
+    - {id: 49, title: "Numerical Methods: Problems and Solutions", by: "M. K. Jain, S. R. K. Iyengar, R. K. Jain", pub: "New Age International", at: "https://openlibrary.org/works/OL9089980W", art: newton}
+    - {id: 35, title: "Operations Research: An Introduction", by: "Hamdy A. Taha", pub: "8th ed., Prentice Hall, 2006", at: "https://openlibrary.org/works/OL3333316W", art: polytope}
+    - {id: 24, title: "Statistical Models", by: "A. C. Davison", pub: "Cambridge University Press, 2003", at: "https://openlibrary.org/works/OL3287706W", art: bell}
+    - {id: 31, title: "Fundamentals of Mathematical Statistics", by: "S. C. Gupta, V. K. Kapoor", pub: "12th ed., Sultan Chand & Sons", at: "https://openlibrary.org/works/OL34945706W", art: bell}
+    - {id: 32, title: "Fundamentals of Applied Statistics", by: "S. C. Gupta, V. K. Kapoor", pub: "Sultan Chand & Sons", at: "https://search.worldcat.org/search?q=Gupta+Kapoor+Fundamentals+of+Applied+Statistics", art: hist}
+    - {id: 48, title: "Logistic Regression: A Self-Learning Text", by: "David G. Kleinbaum, Mitchel Klein", pub: "2nd ed., Springer, 2002", at: "https://openlibrary.org/works/OL2922638W", art: sigmoid}
+    - {id: 26, title: "Mathematical Foundations of Data Sciences", by: "Gabriel Peyré", pub: "Lecture notes, École Normale Supérieure, 2021", at: "https://mathematical-tours.github.io/book/", free: true, art: wavelet}
+    - {id: 19, title: "Lectures on Mathematical Computing with Python", by: "Jay Gopalakrishnan", pub: "Portland State University Library, 2020", at: "https://pdxscholar.library.pdx.edu/pdxopen/29", free: true, art: waves}
+    - {id: 12, title: "Notes on Financial Risk and Analytics", by: "Nicolas Privault", pub: "Lecture notes, Nanyang Technological University, 2024", at: "https://personal.ntu.edu.sg/nprivault/MH8331/financial_risk_analytics.pdf", free: true, art: walk}
+
+- name: Data and databases
+  books:
+    - {id: 13, title: "Graph Algorithms", by: "Mark Needham, Amy E. Hodler", pub: "O’Reilly, 2019", at: "https://openlibrary.org/works/OL21346585W", art: graph}
+    - {id: 15, title: "The Definitive Guide to Graph Databases for the RDBMS Developer", by: "Michael Hunger, Ryan Boyd, William Lyon", pub: "Neo4j", at: "https://neo4j.com/whitepapers/definitive-guide-graph-databases-rdbms-developer/", free: true, art: graph}
+    - {id: 28, title: "Database System Concepts", by: "Abraham Silberschatz, Henry F. Korth, S. Sudarshan", pub: "7th ed., McGraw-Hill, 2019", at: "https://openlibrary.org/works/OL1854539W", art: stack}
+    - {id: 53, title: "Database Modeling and Design: Logical Design", by: "Toby Teorey, Sam Lightstone, Tom Nadeau", pub: "4th ed., Morgan Kaufmann, 2005", at: "https://openlibrary.org/works/OL1970757W", art: schema}
+    - {id: 52, title: "Introduction of Oracle Database", by: "P. Gupta", pub: "Teaching slides", art: stack}
+    - {id: 9, title: "The Big Book of Data Engineering", by: "Databricks", pub: "2nd ed., Databricks", at: "https://www.databricks.com/resources/ebook/big-book-of-data-engineering", free: true, art: flow}
+    - {id: 10, title: "Cloud Data Engineering for Dummies", by: "David Baum", pub: "Snowflake Special Edition, Wiley", art: flow}
+    - {id: 11, title: "Interactive Dashboards and Data Apps with Plotly and Dash", by: "Elias Dabbas", pub: "Packt, 2021", at: "https://openlibrary.org/works/OL25327549W", art: bars}
+
+- name: Programming and systems
+  books:
+    - {id: 33, title: "Fundamentals of Software Architecture", by: "Mark Richards, Neal Ford", pub: "O’Reilly, 2020", at: "https://openlibrary.org/works/OL20872782W", art: arches}
+    - {id: 16, title: "Hacking and Securing Docker Containers", by: "Srinivasarao Kotipalli", pub: "The Offensive Labs", art: crates}
+    - {id: 17, title: "CUDA C Programming Guide", by: "NVIDIA", pub: "Version 9.1, NVIDIA, 2018", at: "https://docs.nvidia.com/cuda/archive/9.1/", free: true, art: lanes}
+    - {id: 14, title: "Full Stack Django and React", by: "Kolawole Mangabo", pub: "Packt, 2023", at: "https://openlibrary.org/isbn/9781803242972", art: layers}
+    - {id: 22, title: "Automate the Boring Stuff with Python", by: "Al Sweigart", pub: "2nd ed., No Starch Press, 2020", at: "https://automatetheboringstuff.com/2e/", free: true, art: gears}
+    - {id: 23, title: "Data Structures and Algorithms: Concepts, Techniques and Applications", by: "G. A. Vijayalakshmi Pai", pub: "Tata McGraw-Hill, 2008", at: "https://search.worldcat.org/search?q=Pai+data+structures+and+algorithms+concepts+techniques", art: tree}
+    - {id: 27, title: "A First Course on Data Structures in Python", by: "Donald R. Sheehy", pub: "Online textbook, 2020", at: "https://donsheehy.github.io/datastructures/", free: true, art: tree}
+    - {id: 40, title: "Data Structures Using C", by: "Reema Thareja", pub: "2nd ed., Oxford University Press, 2014", at: "https://openlibrary.org/works/OL17607660W", art: linked}
+    - {id: 25, title: "Let Us C", by: "Yashavant Kanetkar", pub: "14th ed., BPB Publications", at: "https://openlibrary.org/works/OL17734885W", art: code}
+    - {id: 42, title: "Java: How to Program (Early Objects)", by: "Paul Deitel, Harvey Deitel", pub: "10th ed., Pearson, 2015", at: "https://openlibrary.org/works/OL19543270W", art: objects}
+
+- name: Business
+  books:
+    - {id: 29, title: "Business Dynamics: Systems Thinking and Modeling for a Complex World", by: "John D. Sterman", pub: "Irwin/McGraw-Hill, 2000", at: "https://openlibrary.org/works/OL7914257W", art: loops}
+    - {id: 2, title: "Banking. But better.", by: "Starling Bank", pub: "Company brochure, Starling Bank", at: "https://www.starlingbank.com/", art: coins}
